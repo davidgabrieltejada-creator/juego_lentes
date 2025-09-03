@@ -1,0 +1,42 @@
+{
+  "name": "juego-lentes-electron",
+  "version": "1.0.0",
+  "description": "Juego de Lentes - React + Electron (portable build via electron-builder)",
+  "main": "public/electron-main.js",
+  "scripts": {
+    "start": "concurrently \"npm:serve-react\" \"npm:electron\"",
+    "serve-react": "react-scripts start",
+    "electron": "wait-on http://localhost:3000 && electron .",
+    "build": "react-scripts build",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder --win portable",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "author": "Generado por ChatGPT",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "electron": "^25.0.0",
+    "electron-builder": "^24.6.0",
+    "wait-on": "^7.0.1"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "build": {
+    "appId": "com.example.juegolentes",
+    "productName": "JuegoLentes",
+    "files": [
+      "build/**/*",
+      "public/electron-main.js",
+      "assets/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}
